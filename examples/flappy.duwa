@@ -1,0 +1,136 @@
+tenga zenera mu "zenera";
+
+// Flappy Bird Clone Game
+// Controls: Press SPACE or click to flap
+
+// Game variables
+nambala birdY = 300;
+nambala birdVelocity = 0;
+nambala gravity = 800;
+nambala jumpPower = -350;
+nambala birdX = 100;
+nambala birdSize = 30;
+
+// Pipes
+nambala pipeWidth = 80;
+nambala pipeGap = 200;
+nambala pipeX = 800;
+nambala pipeY = 250;
+nambala pipeSpeed = 200;
+
+// Game state
+nambala score = 0;
+nambala gameOver = bodza;
+nambala started = bodza;
+
+ndondomeko init() {
+    zenera.setTitle("Flappy Bird - Press SPACE to start!");
+}
+
+ndondomeko draw() {
+    lembanzr("drawing")
+    // Clear background to sky blue
+    zenera.clearBackground(255, 255, 255);
+
+    ngati (!started) {
+        // Draw title screen
+        zenera.drawText("FLAPPY BIRD", 250, 200, 50, 255, 255, 255);
+        zenera.drawText("Press SPACE or Click to Start", 200, 300, 30, 255, 255, 255);
+        zenera.drawText("Press SPACE or Click to Flap", 210, 350, 25, 255, 255, 255);
+        bweza;
+    }
+
+    // Draw bird (yellow circle)
+    zenera.drawCircle(birdX, birdY, birdSize / 2, 255, 255, 0);
+
+    // Draw pipes (green rectangles)
+    // Top pipe
+    zenera.drawRectangle(pipeX, 0, pipeWidth, pipeY, 34, 139, 34);
+
+    // Bottom pipe
+    nambala bottomPipeY = pipeY + pipeGap;
+    nambala bottomPipeHeight = 600 - bottomPipeY;
+    zenera.drawRectangle(pipeX, bottomPipeY, pipeWidth, bottomPipeHeight, 34, 139, 34);
+
+    // Draw ground
+    zenera.drawRectangle(0, 570, 800, 30, 210, 180, 140);
+
+    // Draw score
+    zenera.drawText("Score: " + kuMawu(score), 20, 20, 30, 255, 255, 255);
+
+    ngati (gameOver) {
+        // Draw game over screen
+        zenera.drawRectangle(150, 200, 500, 200, 0, 0, 0);
+        zenera.drawText("GAME OVER!", 250, 250, 50, 255, 0, 0);
+        zenera.drawText("Score: " + kuMawu(score), 300, 320, 30, 255, 255, 255);
+        zenera.drawText("Press SPACE to Restart", 220, 360, 25, 255, 255, 255);
+    }
+}
+
+
+ndondomeko update() {
+    //   lembanzr(started);
+    ngati(!started) {
+    lembanzr(zenera.KEY_SPACE, zenera.isKeyPressed(zenera.KEY_SPACE));
+        // Wait for space key to start
+        ngati (zenera.isKeyPressed(zenera.KEY_SPACE) || zenera.isMouseButtonPressed(zenera.MOUSE_BUTTON_LEFT)) {
+            started = zoona;
+            gameOver = bodza;
+            birdY = 300;
+            birdVelocity = 0;
+            pipeX = 800;
+            score = 0;
+            lembanzr("pressed");
+        }
+        bweza;
+    }
+
+    ngati (gameOver) {
+        // Wait for space to restart
+        ngati (zenera.isKeyPressed(zenera.KEY_SPACE) || zenera.isMouseButtonPressed(zenera.MOUSE_BUTTON_LEFT)) {
+            started = zoona;
+        }
+        bweza;
+    }
+
+    nambala deltaTime = zenera.getFrameTime();
+
+    // Handle input - flap when space is pressed or mouse is clicked
+    ngati (zenera.isKeyPressed(zenera.KEY_SPACE) || zenera.isMouseButtonPressed(zenera.MOUSE_BUTTON_LEFT)) {
+        birdVelocity = jumpPower;
+    }
+
+    // Update bird physics
+    birdVelocity = birdVelocity + (gravity * deltaTime);
+    birdY = birdY + (birdVelocity * deltaTime);
+
+    // Move pipes
+    pipeX = pipeX - (pipeSpeed * deltaTime);
+
+    // Reset pipe when it goes off screen
+    ngati (pipeX < -pipeWidth) {
+        pipeX = 800;
+        pipeY = 150 + (tani.random() * 200);
+        score = score + 1;
+    }
+
+    // Check collisions
+    // Top pipe collision
+    nambala topPipeHeight = pipeY;
+    ngati (zenera.checkCollisionRecs(birdX, birdY, birdSize, birdSize, pipeX, 0, pipeWidth, topPipeHeight)) {
+        gameOver = zoona;
+    }
+
+    // Bottom pipe collision
+    nambala bottomPipeY = pipeY + pipeGap;
+    nambala bottomPipeHeight = 600 - bottomPipeY;
+    ngati (zenera.checkCollisionRecs(birdX, birdY, birdSize, birdSize, pipeX, bottomPipeY, pipeWidth, bottomPipeHeight)) {
+        gameOver = zoona;
+    }
+
+    // Ground and ceiling collision
+    ngati (birdY > 570 || birdY < 0) {
+        gameOver = zoona;
+    }
+}
+
