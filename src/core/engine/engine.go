@@ -24,7 +24,7 @@ func New(title string) (engine *Engine) {
 	Njere.Height = 600
 	Njere.DebugWindow = NewDebugWindow()
 
-	rl.InitWindow(800, 450, title)
+	rl.InitWindow(800, 600, title)
 	rl.SetTargetFPS(60)
 
 	return Njere
