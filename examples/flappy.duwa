@@ -27,6 +27,7 @@ nambala gameOver = bodza;
 nambala started = bodza;
 
 ndondomeko init() {
+    zenera.setSize(800, 600);
     zenera.setTitle("Flappy Bird - Press SPACE to start!");
 }
 

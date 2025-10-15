@@ -3,7 +3,7 @@ package modules
 import (
 	"github.com/duwa-lang/duwa/src/object"
 	"github.com/duwa-lang/duwa/src/token"
-	"github.com/duwa-lang/njere/src/core/engine"
+	"github.com/duwa-lang/njere-engine/src/core/engine"
 	rl "github.com/gen2brain/raylib-go/raylib"
 	"github.com/shopspring/decimal"
 )
@@ -40,6 +40,22 @@ func methodSetTitle(env *object.Environment, tok token.Token, args ...object.Obj
 	}
 
 	engine.Njere.SetTitle(title.Value)
+	return nil
+}
+
+func methodSetSize(env *object.Environment, tok token.Token, args ...object.Object) object.Object {
+	if len(args) != 2 {
+		return object.NewError("wrong number of arguments. got=%d, want=2 (width, height)", len(args))
+	}
+
+	width, ok1 := getInt(args[0])
+	height, ok2 := getInt(args[1])
+
+	if !ok1 || !ok2 {
+		return object.NewError("arguments must be integers")
+	}
+
+	engine.Njere.SetSize(width, height)
 	return nil
 }
 
@@ -80,12 +96,13 @@ func WindowModule() *object.LibraryModule {
 	methods := map[string]*object.LibraryFunction{
 		// Window
 		"setTitle": object.NewBuiltin("setTitle", methodSetTitle),
+		"setSize":  object.NewBuiltin("setSize", methodSetSize),
 
 		// Utility
-		"getFrameTime":   object.NewBuiltin("getFrameTime", methodGetFrameTime),
-		"getScreenWidth": object.NewBuiltin("getScreenWidth", methodGetScreenWidth),
+		"getFrameTime":    object.NewBuiltin("getFrameTime", methodGetFrameTime),
+		"getScreenWidth":  object.NewBuiltin("getScreenWidth", methodGetScreenWidth),
 		"getScreenHeight": object.NewBuiltin("getScreenHeight", methodGetScreenHeight),
-		"getFPS":         object.NewBuiltin("getFPS", methodGetFPS),
+		"getFPS":          object.NewBuiltin("getFPS", methodGetFPS),
 	}
 
 	return object.NewBuiltInLibraryModule("zenera", methods)

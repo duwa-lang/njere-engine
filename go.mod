@@ -1,15 +1,15 @@
-module github.com/duwa-lang/njere
+module github.com/duwa-lang/njere-engine
 
 go 1.24.6
 
 require (
-	github.com/duwa-lang/duwa v0.1.2-0.20251011085348-fcf4ed1c3b3f
+	github.com/duwa-lang/duwa v0.1.2-0.20251015093011-e9d6182d84d8
 	github.com/gen2brain/raylib-go/raygui v0.0.0-20250925154813-cab7881fba7a
 	github.com/gen2brain/raylib-go/raylib v0.55.1
 	github.com/shopspring/decimal v1.3.1
 )
 
-replace github.com/duwa-lang/duwa => ../duwa
+// replace github.com/duwa-lang/duwa => ../duwa
 
 require (
 	github.com/aymanbagabas/go-osc52/v2 v2.0.1 // indirect

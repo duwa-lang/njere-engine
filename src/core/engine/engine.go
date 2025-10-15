@@ -24,14 +24,15 @@ func New(title string) (engine *Engine) {
 	Njere.Height = 600
 	Njere.DebugWindow = NewDebugWindow()
 
-	rl.InitWindow(800, 600, title)
-	rl.SetTargetFPS(60)
-
 	return Njere
 }
 
 func (engine *Engine) Run() {
 	engine.load()
+
+	// Initialize window after init() is called (so script can set size)
+	rl.InitWindow(engine.Width, engine.Height, engine.Title)
+	rl.SetTargetFPS(60)
 
 	for !rl.WindowShouldClose() {
 		engine.update()
@@ -39,11 +40,19 @@ func (engine *Engine) Run() {
 	}
 }
 
+func (engine *Engine) SetSize(width, height int32) {
+	engine.Width = width
+	engine.Height = height
+}
+
 func (engine *Engine) Quit() {
 	rl.CloseWindow()
 }
 
 func (engine *Engine) SetTitle(value string) {
-	engine.Title = string(value)
-	rl.SetWindowTitle(value)
+	engine.Title = value
+	// Only set window title if window is already initialized
+	if rl.IsWindowReady() {
+		rl.SetWindowTitle(value)
+	}
 }

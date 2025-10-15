@@ -9,8 +9,8 @@ import (
 	"github.com/duwa-lang/duwa/src/object"
 	"github.com/duwa-lang/duwa/src/runtime"
 	"github.com/duwa-lang/duwa/src/runtime/native"
-	"github.com/duwa-lang/njere/src/core/engine"
-	"github.com/duwa-lang/njere/src/core/scripting/modules"
+	"github.com/duwa-lang/njere-engine/src/core/engine"
+	"github.com/duwa-lang/njere-engine/src/core/scripting/modules"
 )
 
 func main() {

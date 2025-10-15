@@ -1,5 +1,7 @@
 github.com/aymanbagabas/go-osc52/v2 v2.0.1 h1:HwpRHbFMcZLEVr42D4p7XBqjyuxQH5SMiErDT4WkJ2k=
 github.com/aymanbagabas/go-osc52/v2 v2.0.1/go.mod h1:uYgXzlJ7ZpABp8OJ+exZzJJhRNQ2ASbcXHWsFqH8hp8=
+github.com/duwa-lang/duwa v0.1.2-0.20251015093011-e9d6182d84d8 h1:uCV8vwxRrTpRwqNDzw2CnS3UJjnqYHzcSSV5jfLB1Zw=
+github.com/duwa-lang/duwa v0.1.2-0.20251015093011-e9d6182d84d8/go.mod h1:gM1Cf8Vc69qa9LetiNgel+f7GHZKmMwB8vfylFspfM8=
 github.com/ebitengine/purego v0.9.0 h1:mh0zpKBIXDceC63hpvPuGLiJ8ZAa3DfrFTudmfi8A4k=
 github.com/ebitengine/purego v0.9.0/go.mod h1:iIjxzd6CiRiOG0UyXP+V1+jWqUXVjPKLAI0mRfJZTmQ=
 github.com/gen2brain/raylib-go/raygui v0.0.0-20250925154813-cab7881fba7a h1:Vk+0jN+7S7TGHQd0+i+265ZKKXORIqsePt569AS9oNA=
